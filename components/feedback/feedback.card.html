@@ -1,0 +1,39 @@
+<!-- @dsCard group="Components" viewport="700x280" name="Feedback — Toast, Dialog" subtitle="Navy notices and the laureled modal" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background: var(--surface-page); }
+  .wrap { padding: 22px 24px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .col { display:flex; flex-direction:column; gap:14px; }
+  .lbl { font-family: var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color: var(--text-muted); }
+</style></head>
+<body><div class="wrap" id="root"></div>
+<script type="text/babel">
+const NS = window[Object.keys(window).find(k => window[k] && typeof window[k] === "object" && window[k].Button && window[k].Medal)] || {};
+const { Toast, Button, Dialog } = NS;
+function Demo() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="row" style={{gap:'20px', alignItems:'flex-start'}}>
+      <div className="col">
+        <Toast tone="gold" title="Nomination received" description="Entry 0412 opens for review Monday." onDismiss={()=>{}} />
+        <Toast tone="danger" title="Citation incomplete" description="Add a supporting record before submitting." onDismiss={()=>{}} />
+      </div>
+      <div className="col" style={{gap:'10px'}}>
+        <span className="lbl">Dialog</span>
+        <Button variant="outline" onClick={()=>setOpen(true)}>Open dialog</Button>
+      </div>
+      <Dialog open={open} eyebrow="Nomination" title="Submit for review?" onClose={()=>setOpen(false)}
+        footer={<><Button variant="ghost" onClick={()=>setOpen(false)}>Cancel</Button><Button onClick={()=>setOpen(false)}>Submit</Button></>}>
+        Once submitted, the citation is locked for the remainder of the review cycle.
+      </Dialog>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

@@ -1,0 +1,6 @@
+/* Webfonts — SUBSTITUTIONS, served from Google Fonts CDN.
+   No original brand font files were supplied; see readme.md "Font flag".
+   Cinzel      -> classical Roman capitals, stands in for the wordmark serif
+   Jost        -> geometric sans (Futura lineage, the Olympic-poster idiom)
+   IBM Plex Mono -> numerals, timing, record tables */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");

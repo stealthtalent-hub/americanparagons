@@ -1,0 +1,54 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Core — Button, Badge, Tag, Medal, Rule, Stat" subtitle="Actions, labels, tiers and the gilded rule" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background: var(--surface-page); }
+  .wrap { padding: 22px 24px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .col { display:flex; flex-direction:column; gap:14px; }
+  .lbl { font-family: var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color: var(--text-muted); }
+</style></head>
+<body><div class="wrap" id="root"></div>
+<script type="text/babel">
+const NS = window[Object.keys(window).find(k => window[k] && typeof window[k] === "object" && window[k].Button && window[k].Medal)] || {};
+const { Button, IconButton, Badge, Tag, Medal, Rule, Stat, Card } = NS;
+function Demo() {
+  return (
+    <div className="col" style={{gap:'20px'}}>
+      <div className="row">
+        <Button>Submit a nomination</Button>
+        <Button variant="navy">Open the file</Button>
+        <Button variant="outline">Read the criteria</Button>
+        <Button variant="ghost">Skip</Button>
+        <Button size="sm">Small</Button>
+        <Button disabled>Disabled</Button>
+      </div>
+      <div className="row">
+        <Badge tone="gold">Class of 2026</Badge>
+        <Badge tone="navy">Laureate</Badge>
+        <Badge tone="neutral">Under review</Badge>
+        <Badge tone="success">Confirmed</Badge>
+        <Badge tone="danger">Withdrawn</Badge>
+        <Tag active>Athletics</Tag>
+        <Tag onRemove={()=>{}}>Sciences</Tag>
+      </div>
+      <div className="row" style={{gap:'26px'}}>
+        <Medal tier="gold" size="lg" value={1} showLabel />
+        <Medal tier="silver" size="lg" value={2} showLabel />
+        <Medal tier="bronze" size="lg" value={3} showLabel />
+        <div style={{width:'1px', height:'56px', background:'var(--line-hairline)'}} />
+        <Stat value="1,204" label="Nominations" sublabel="2026 cycle" />
+        <div className="col" style={{gap:'8px'}}>
+          <Rule /><span className="lbl">Rule — gold</span>
+          <Rule variant="leaf" width="80px" /><span className="lbl">Rule — leaf</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" viewport="700x200" name="Navigation — Tabs" subtitle="Light and inverse tab bars" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background: var(--surface-page); }
+  .wrap { padding: 22px 24px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .col { display:flex; flex-direction:column; gap:14px; }
+  .lbl { font-family: var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color: var(--text-muted); }
+</style></head>
+<body><div class="wrap" id="root"></div>
+<script type="text/babel">
+const NS = window[Object.keys(window).find(k => window[k] && typeof window[k] === "object" && window[k].Button && window[k].Medal)] || {};
+const { Tabs } = NS;
+function Demo() {
+  const [a, setA] = React.useState("Criteria");
+  const [b, setB] = React.useState("Overview");
+  const items = ["Overview","Criteria","Class of 2026","Archive"];
+  return (
+    <div className="col" style={{gap:'22px'}}>
+      <Tabs items={items} value={a} onChange={setA} />
+      <div style={{background:'var(--navy-900)', padding:'20px 22px 0', borderRadius:'var(--r-md)'}}>
+        <Tabs tone="inverse" items={items} value={b} onChange={setB} />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

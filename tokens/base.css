@@ -1,0 +1,17 @@
+/* Minimal element defaults. Everything else is opt-in classes/components. */
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--text-link); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+a:hover { color: var(--text-link-hover); text-decoration-color: var(--gold-500); }
+::selection { background: var(--gold-300); color: var(--ink-900); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

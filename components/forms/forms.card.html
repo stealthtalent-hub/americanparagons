@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Forms — Input, Select, Checkbox, Switch" subtitle="Tracked caps labels, gold focus ring" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin:0; background: var(--surface-page); }
+  .wrap { padding: 22px 24px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .col { display:flex; flex-direction:column; gap:14px; }
+  .lbl { font-family: var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color: var(--text-muted); }
+</style></head>
+<body><div class="wrap" id="root"></div>
+<script type="text/babel">
+const NS = window[Object.keys(window).find(k => window[k] && typeof window[k] === "object" && window[k].Button && window[k].Medal)] || {};
+const { Input, Select, Checkbox, Switch } = NS;
+function Demo() {
+  const [c, setC] = React.useState(true);
+  const [s, setS] = React.useState(true);
+  return (
+    <div className="col" style={{gap:'18px'}}>
+      <div className="row" style={{gap:'20px', alignItems:'flex-start'}}>
+        <Input style={{width:'300px'}} label="Nominee" placeholder="Full name" hint="As it appears in the citation" />
+        <Select style={{width:'300px'}} label="Category" options={["Athletics","Sciences","Public service"]} />
+      </div>
+      <div className="row" style={{gap:'20px', alignItems:'flex-start'}}>
+        <Input style={{width:'300px'}} label="Email" defaultValue="name@" error="That address is missing a domain." />
+        <div className="col" style={{gap:'14px', paddingTop:'18px'}}>
+          <Checkbox label="I confirm the citation is accurate" checked={c} onChange={e=>setC(e.target.checked)} />
+          <div className="row" style={{gap:'20px'}}>
+            <Switch label="Publish" checked={s} onChange={e=>setS(e.target.checked)} />
+            <Checkbox label="Disabled" checked={false} disabled onChange={()=>{}} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

@@ -1,0 +1,87 @@
+:root {
+  /* ---- Brand: sampled from the wordmark artwork ---- */
+  --navy-900: #04021A;   /* the logo field. deepest surface */
+  --navy-800: #0A0821;
+  --navy-700: #131233;
+  --navy-600: #1E1D45;
+  --navy-500: #2B2A5C;   /* lines / borders on dark */
+  --navy-400: #46457A;
+  --navy-200: #8785B0;
+
+  --gold-700: #8F6A15;
+  --gold-600: #B98F24;
+  --gold-500: #DCB034;   /* brand gold, sampled from the laurel */
+  --gold-400: #E8C55C;
+  --gold-300: #F0D68C;
+  --gold-100: #F8ECC6;
+
+  --silver-700: #6E7683;
+  --silver-600: #8B93A0;
+  --silver-500: #B9BFC9;  /* second place */
+  --silver-400: #D3D8DF;
+  --silver-200: #E9ECF0;
+
+  --bronze-700: #7A4718;
+  --bronze-600: #94571F;
+  --bronze-500: #B87333;  /* third place */
+  --bronze-400: #CE8F52;
+  --bronze-200: #EBD3B9;
+
+  --cream-500: #F1E7CF;   /* wordmark cream */
+  --cream-300: #F7F0E1;
+  --cream-100: #FCF8EF;
+  --paper:     #FCFAF4;
+
+  --ink-900: #14121F;
+  --ink-700: #35334A;
+  --ink-500: #5C5A72;
+  --ink-300: #8E8CA1;
+
+  /* ---- Surfaces ---- */
+  --surface-page: var(--paper);
+  --surface-raised: #FFFFFF;
+  --surface-sunken: var(--cream-300);
+  --surface-inverse: var(--navy-900);
+  --surface-inverse-raised: var(--navy-700);
+  --surface-gold-wash: var(--gold-100);
+
+  /* ---- Text ---- */
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-inverse: var(--cream-500);
+  --text-inverse-muted: var(--navy-200);
+  --text-accent: var(--gold-700);
+  --text-accent-on-dark: var(--gold-400);
+  --text-link: var(--navy-600);
+  --text-link-hover: var(--gold-700);
+
+  /* ---- Lines ---- */
+  --line-hairline: rgba(20, 18, 31, 0.12);
+  --line-strong: rgba(20, 18, 31, 0.32);
+  --line-gold: var(--gold-500);
+  --line-on-dark: var(--navy-500);
+  --line-on-dark-strong: rgba(241, 231, 207, 0.28);
+
+  /* ---- Medal ramp (semantic tiers) ---- */
+  --tier-gold: var(--gold-500);
+  --tier-silver: var(--silver-500);
+  --tier-bronze: var(--bronze-500);
+
+  /* ---- Status ---- */
+  --success: #2E7D5B;
+  --success-soft: #E2F0E9;
+  --warning: #B98F24;
+  --warning-soft: #F8ECC6;
+  --danger: #A63A31;
+  --danger-soft: #F6E3E1;
+  --info: #3E5C9A;
+  --info-soft: #E5EAF5;
+
+  /* ---- Effects ---- */
+  --focus-ring: 0 0 0 3px rgba(220, 176, 52, 0.45);
+  --gild: linear-gradient(100deg, #B98F24 0%, #E8C55C 28%, #F8ECC6 46%, #DCB034 62%, #8F6A15 100%);
+  --silverleaf: linear-gradient(100deg, #8B93A0 0%, #D3D8DF 34%, #FFFFFF 48%, #B9BFC9 64%, #6E7683 100%);
+  --bronzeleaf: linear-gradient(100deg, #7A4718 0%, #CE8F52 34%, #EBD3B9 48%, #B87333 64%, #7A4718 100%);
+  --scrim: linear-gradient(180deg, rgba(4,2,26,0) 0%, rgba(4,2,26,0.82) 78%);
+}
